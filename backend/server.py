@@ -1,15 +1,15 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
+import random
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
-
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -27,44 +27,172 @@ api_router = APIRouter(prefix="/api")
 
 
 # Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+class ConversionRequest(BaseModel):
+    youtube_url: str
+
+
+class ConversionResponse(BaseModel):
+    model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    video_id: str
+    title: str
+    thumbnail: str
+    duration: str
+    file_size: str
+    download_url: str
+    status: str = "completed"
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
 
-# Add your routes to the router instead of directly to app
+class HistoryItem(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    video_id: str
+    title: str
+    thumbnail: str
+    duration: str
+    file_size: str
+    converted_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class HistoryItemCreate(BaseModel):
+    video_id: str
+    title: str
+    thumbnail: str
+    duration: str
+    file_size: str
+
+
+# Mock video data for simulation
+MOCK_VIDEOS = [
+    {
+        "title": "Green Hill Zone - Sonic the Hedgehog OST",
+        "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+        "duration": "3:42",
+        "file_size": "4.2 MB"
+    },
+    {
+        "title": "City Escape - Sonic Adventure 2",
+        "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+        "duration": "4:15",
+        "file_size": "5.1 MB"
+    },
+    {
+        "title": "Live & Learn - Crush 40",
+        "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+        "duration": "5:23",
+        "file_size": "6.4 MB"
+    },
+    {
+        "title": "Chemical Plant Zone - Sonic the Hedgehog 2",
+        "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+        "duration": "2:58",
+        "file_size": "3.5 MB"
+    },
+    {
+        "title": "Escape from the City - Sonic Generations",
+        "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+        "duration": "4:45",
+        "file_size": "5.8 MB"
+    }
+]
+
+
+def extract_video_id(url: str) -> str:
+    """Extract video ID from YouTube URL"""
+    if "youtu.be/" in url:
+        return url.split("youtu.be/")[1].split("?")[0]
+    elif "youtube.com/watch" in url:
+        if "v=" in url:
+            return url.split("v=")[1].split("&")[0]
+    elif "music.youtube.com" in url:
+        if "v=" in url:
+            return url.split("v=")[1].split("&")[0]
+    return str(uuid.uuid4())[:11]
+
+
+def validate_youtube_url(url: str) -> bool:
+    """Validate if the URL is a valid YouTube URL"""
+    valid_patterns = [
+        "youtube.com/watch",
+        "youtu.be/",
+        "music.youtube.com"
+    ]
+    return any(pattern in url for pattern in valid_patterns)
+
+
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Sonic MP3 Converter API - Gotta Go Fast!"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
+@api_router.post("/convert", response_model=ConversionResponse)
+async def convert_video(request: ConversionRequest):
+    """Mock conversion endpoint that simulates YouTube to MP3 conversion"""
     
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
+    if not validate_youtube_url(request.youtube_url):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid YouTube URL. Please provide a valid YouTube or YouTube Music link."
+        )
     
-    return status_checks
+    video_id = extract_video_id(request.youtube_url)
+    mock_video = random.choice(MOCK_VIDEOS)
+    
+    return ConversionResponse(
+        video_id=video_id,
+        title=mock_video["title"],
+        thumbnail=mock_video["thumbnail"],
+        duration=mock_video["duration"],
+        file_size=mock_video["file_size"],
+        download_url=f"/api/download/{video_id}.mp3"
+    )
+
+
+@api_router.get("/download/{filename}")
+async def download_file(filename: str):
+    """Mock download endpoint - in real app, this would serve the MP3 file"""
+    return {
+        "message": "This is a mock download. In production, this would serve the actual MP3 file.",
+        "filename": filename,
+        "status": "ready"
+    }
+
+
+@api_router.post("/history", response_model=HistoryItem)
+async def add_to_history(item: HistoryItemCreate):
+    """Add a conversion to history"""
+    history_item = HistoryItem(**item.model_dump())
+    
+    doc = history_item.model_dump()
+    doc['converted_at'] = doc['converted_at'].isoformat()
+    
+    await db.conversion_history.insert_one(doc)
+    return history_item
+
+
+@api_router.get("/history", response_model=List[HistoryItem])
+async def get_history():
+    """Get conversion history"""
+    history = await db.conversion_history.find(
+        {}, 
+        {"_id": 0}
+    ).sort("converted_at", -1).to_list(50)
+    
+    for item in history:
+        if isinstance(item['converted_at'], str):
+            item['converted_at'] = datetime.fromisoformat(item['converted_at'])
+    
+    return history
+
+
+@api_router.delete("/history")
+async def clear_history():
+    """Clear all conversion history"""
+    result = await db.conversion_history.delete_many({})
+    return {"message": f"Cleared {result.deleted_count} items from history"}
+
 
 # Include the router in the main app
 app.include_router(api_router)
@@ -83,6 +211,7 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
