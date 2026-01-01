@@ -1,0 +1,132 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "headings": "'Press Start 2P', cursive",
+        "body": "'Chakra Petch', sans-serif",
+        "ui_elements": "'Nunito', sans-serif"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-6xl tracking-tighter uppercase",
+        "h2": "text-2xl md:text-4xl tracking-tight",
+        "body": "text-base md:text-lg leading-relaxed"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Chakra+Petch:wght@400;600;700&family=Nunito:wght@400;700&display=swap"
+      ]
+    },
+    "colors": {
+      "primary": {
+        "sonic_blue": "#0066FF",
+        "sonic_red": "#FF0000",
+        "ring_gold": "#FFD700"
+      },
+      "neutral": {
+        "white": "#FFFFFF",
+        "black": "#111111",
+        "grey_monitor": "#4A4A4A"
+      },
+      "environment": {
+        "sky_top": "#2080CC",
+        "sky_bottom": "#87CEEB",
+        "grass_light": "#4CAF50",
+        "grass_dark": "#388E3C",
+        "dirt_light": "#8D6E63",
+        "dirt_dark": "#5D4037"
+      },
+      "gradients": {
+        "sky": "linear-gradient(180deg, #2080CC 0%, #87CEEB 100%)",
+        "gold_ring": "linear-gradient(135deg, #FFD700 0%, #FDB931 50%, #FFD700 100%)"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-4 md:p-8 lg:p-12",
+      "section_gap": "gap-8 md:gap-12",
+      "element_gap": "gap-4"
+    },
+    "visual_enhancers": {
+      "shadows": {
+        "pixel_hard": "4px 4px 0px 0px #000000",
+        "monitor_glow": "0 0 15px rgba(0, 102, 255, 0.5)"
+      },
+      "borders": {
+        "pixel": "border-4 border-black",
+        "monitor": "border-8 border-neutral-grey_monitor rounded-xl"
+      },
+      "animations": {
+        "spin": "animate-spin",
+        "bounce": "animate-bounce",
+        "dash": "transition-transform duration-100 hover:skew-x-12 hover:scale-105",
+        "float": "animate-pulse"
+      }
+    }
+  },
+  "components": {
+    "layout": {
+      "name": "GreenHillZoneLayout",
+      "structure": "Full-screen parallax container with 3 layers: Sky (fixed), Hills (slow scroll), Ground (checkered pattern).",
+      "styling": "overflow-hidden relative h-screen w-full bg-environment-sky_bottom"
+    },
+    "input_section": {
+      "name": "MonitorInput",
+      "style": "Styled like a Sonic 'Item Box' monitor. Grey metallic border, black screen background.",
+      "elements": [
+        {
+          "element": "Input Field",
+          "classes": "bg-black text-green-400 font-mono border-2 border-white/20 p-4 w-full rounded-md focus:ring-4 focus:ring-primary-sonic_blue focus:border-transparent outline-none placeholder:text-green-400/50"
+        },
+        {
+          "element": "Convert Button",
+          "classes": "bg-primary-sonic_red text-white font-press-start uppercase p-4 border-b-4 border-r-4 border-black active:border-0 active:translate-y-1 transition-all hover:brightness-110 w-full md:w-auto"
+        }
+      ]
+    },
+    "progress_indicator": {
+      "name": "RingLoader",
+      "style": "A spinning gold ring CSS shape.",
+      "css_shape": "w-12 h-12 rounded-full border-4 border-primary-ring_gold shadow-[0_0_10px_#FFD700] animate-spin"
+    },
+    "history_card": {
+      "name": "ZoneActCard",
+      "style": "Resembles the 'Zone Act' title cards from the game.",
+      "classes": "bg-blue-900/80 backdrop-blur-md border-l-8 border-primary-ring_gold p-4 text-white skew-x-[-10deg] hover:skew-x-0 transition-transform"
+    }
+  },
+  "assets": {
+    "images": {
+      "sonic_sprite": {
+        "url": "https://placehold.co/100x100/0066FF/FFFFFF?text=SONIC",
+        "alt": "Modern Vector Sonic",
+        "description": "Placeholder for Sonic sprite. If unavailable, use a CSS blue circle with spikes."
+      },
+      "background_hills": {
+        "type": "css_generated",
+        "instruction": "Use SVG waves or CSS border-radius to create green hills. Do not rely on external images for the hills to ensure the 'Green Hill' look is accurate."
+      },
+      "chaos_emerald": {
+        "type": "css_shape",
+        "instruction": "Create a diamond shape using CSS borders or clip-path."
+      }
+    },
+    "sounds": {
+      "ring_collect": "Use a standard 'ding' or 'chime' sound effect from a free library if available, or mock with a console log for MVP."
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. IMPLEMENTATION: Use standard React (.js) and Tailwind CSS. Do not use TypeScript (.tsx).",
+    "2. THEME: Strictly adhere to the 'Green Hill Zone' aesthetic. Bright blue sky, green grass, checkered dirt.",
+    "3. PARALLAX: Implement a simple parallax effect using CSS or Framer Motion. The background should move slower than the foreground.",
+    "4. INTERACTION: Buttons should feel 'clicky' (translate-y on active). Inputs should feel 'digital' (monospaced font, terminal glow).",
+    "5. NOSTALGIA: Use the 'Press Start 2P' font for all main headings. Use 'Chakra Petch' for functional text.",
+    "6. MOCK CONVERSION: The conversion process is a mock. Use a timeout to simulate progress, showing 'Rings' collecting as a progress bar.",
+    "7. DATA-TESTID: Add 'data-testid' to the Input, Convert Button, and Download Button.",
+    "8. FILE STRUCTURE: Keep components in /app/frontend/src/components/."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Avoid generic 'AI slop' designs. No soft gray shadows on white cards.",
+    "Use 'pixel_hard' shadows (solid black offset) for that retro feel.",
+    "Do not use gradients for text unless it's a specific 'Gold Ring' effect.",
+    "Ensure high contrast between text and the vibrant background.",
+    "Use 'sonner' for toast notifications (e.g., 'Conversion Complete!')."
+  ]
+}
