@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-01-01T23:08:17.864166",
+  "total_tests": 10,
+  "passed_tests": 10,
+  "success_rate": 100.0,
+  "results": [
+    {
+      "test": "API Root",
+      "status": "PASS",
+      "details": "Status: 200, Message: Sonic MP3 Converter API - Gotta Go Fast!",
+      "timestamp": "2026-01-01T23:08:17.482259"
+    },
+    {
+      "test": "Convert Valid URL",
+      "status": "PASS",
+      "details": "Title: City Escape - Sonic Adventure 2, Duration: 4:15",
+      "timestamp": "2026-01-01T23:08:17.562624"
+    },
+    {
+      "test": "Convert Invalid URL",
+      "status": "PASS",
+      "details": "Correctly rejected: Invalid YouTube URL. Please provide a valid YouTube or YouTube Music link.",
+      "timestamp": "2026-01-01T23:08:17.600564"
+    },
+    {
+      "test": "Convert Empty URL",
+      "status": "PASS",
+      "details": "Status: 400",
+      "timestamp": "2026-01-01T23:08:17.635924"
+    },
+    {
+      "test": "YouTube Music URL",
+      "status": "PASS",
+      "details": "Title: Chemical Plant Zone - Sonic the Hedgehog 2",
+      "timestamp": "2026-01-01T23:08:17.672590"
+    },
+    {
+      "test": "Youtu.be URL",
+      "status": "PASS",
+      "details": "Title: Live & Learn - Crush 40",
+      "timestamp": "2026-01-01T23:08:17.711662"
+    },
+    {
+      "test": "Add to History",
+      "status": "PASS",
+      "details": "Added: Test Video - Sonic Theme",
+      "timestamp": "2026-01-01T23:08:17.761783"
+    },
+    {
+      "test": "Get History",
+      "status": "PASS",
+      "details": "Retrieved 1 items",
+      "timestamp": "2026-01-01T23:08:17.796496"
+    },
+    {
+      "test": "Clear History",
+      "status": "PASS",
+      "details": "Message: Cleared 1 items from history",
+      "timestamp": "2026-01-01T23:08:17.827743"
+    },
+    {
+      "test": "Download Endpoint",
+      "status": "PASS",
+      "details": "Status: ready, File: test_song.mp3",
+      "timestamp": "2026-01-01T23:08:17.863314"
+    }
+  ]
+}
