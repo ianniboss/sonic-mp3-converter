@@ -64,15 +64,31 @@ class HistoryItemCreate(BaseModel):
     file_size: str
 
 
-# Mock video data - uses actual YouTube thumbnail from video ID
-def get_mock_video_data(video_id: str):
-    """Generate mock video data using actual YouTube thumbnail"""
+# Fetch actual YouTube video info using oEmbed API (no API key needed)
+import httpx
+
+async def get_youtube_video_info(video_id: str, youtube_url: str):
+    """Fetch actual video title from YouTube using oEmbed API"""
     import random
     durations = ["2:45", "3:12", "3:45", "4:02", "4:30", "5:15"]
     sizes = ["3.2 MB", "3.8 MB", "4.5 MB", "5.1 MB", "5.8 MB", "6.2 MB"]
     
+    # Default fallback
+    title = f"YouTube Video ({video_id})"
+    
+    try:
+        # Use YouTube oEmbed API to get video title
+        oembed_url = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={video_id}&format=json"
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            response = await client.get(oembed_url)
+            if response.status_code == 200:
+                data = response.json()
+                title = data.get("title", title)
+    except Exception as e:
+        logger.warning(f"Could not fetch video title: {e}")
+    
     return {
-        "title": f"YouTube Video ({video_id})",
+        "title": title,
         "thumbnail": f"https://img.youtube.com/vi/{video_id}/hqdefault.jpg",
         "duration": random.choice(durations),
         "file_size": random.choice(sizes)
