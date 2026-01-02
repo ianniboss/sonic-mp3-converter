@@ -64,39 +64,19 @@ class HistoryItemCreate(BaseModel):
     file_size: str
 
 
-# Mock video data for simulation
-MOCK_VIDEOS = [
-    {
-        "title": "Green Hill Zone - Sonic the Hedgehog OST",
-        "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
-        "duration": "3:42",
-        "file_size": "4.2 MB"
-    },
-    {
-        "title": "City Escape - Sonic Adventure 2",
-        "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
-        "duration": "4:15",
-        "file_size": "5.1 MB"
-    },
-    {
-        "title": "Live & Learn - Crush 40",
-        "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
-        "duration": "5:23",
-        "file_size": "6.4 MB"
-    },
-    {
-        "title": "Chemical Plant Zone - Sonic the Hedgehog 2",
-        "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
-        "duration": "2:58",
-        "file_size": "3.5 MB"
-    },
-    {
-        "title": "Escape from the City - Sonic Generations",
-        "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
-        "duration": "4:45",
-        "file_size": "5.8 MB"
+# Mock video data - uses actual YouTube thumbnail from video ID
+def get_mock_video_data(video_id: str):
+    """Generate mock video data using actual YouTube thumbnail"""
+    import random
+    durations = ["2:45", "3:12", "3:45", "4:02", "4:30", "5:15"]
+    sizes = ["3.2 MB", "3.8 MB", "4.5 MB", "5.1 MB", "5.8 MB", "6.2 MB"]
+    
+    return {
+        "title": f"YouTube Video ({video_id})",
+        "thumbnail": f"https://img.youtube.com/vi/{video_id}/hqdefault.jpg",
+        "duration": random.choice(durations),
+        "file_size": random.choice(sizes)
     }
-]
 
 
 def extract_video_id(url: str) -> str:
