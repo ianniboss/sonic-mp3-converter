@@ -118,7 +118,7 @@ async def convert_video(request: ConversionRequest):
         )
     
     video_id = extract_video_id(request.youtube_url)
-    mock_video = random.choice(MOCK_VIDEOS)
+    mock_video = get_mock_video_data(video_id)
     
     return ConversionResponse(
         video_id=video_id,
