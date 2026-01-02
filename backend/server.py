@@ -134,14 +134,14 @@ async def convert_video(request: ConversionRequest):
         )
     
     video_id = extract_video_id(request.youtube_url)
-    mock_video = get_mock_video_data(video_id)
+    video_info = await get_youtube_video_info(video_id, request.youtube_url)
     
     return ConversionResponse(
         video_id=video_id,
-        title=mock_video["title"],
-        thumbnail=mock_video["thumbnail"],
-        duration=mock_video["duration"],
-        file_size=mock_video["file_size"],
+        title=video_info["title"],
+        thumbnail=video_info["thumbnail"],
+        duration=video_info["duration"],
+        file_size=video_info["file_size"],
         download_url=f"/api/download/{video_id}.mp3"
     )
 
