@@ -91,9 +91,6 @@ const SonicConverter = () => {
     }, 300);
 
     try {
-      // Simulate network delay for realistic feel
-      await new Promise(resolve => setTimeout(resolve, 1500));
-
       const response = await axios.post(`${API}/convert`, {
         youtube_url: url,
       });
