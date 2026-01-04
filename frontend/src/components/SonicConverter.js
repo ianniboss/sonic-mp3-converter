@@ -3,7 +3,6 @@ import axios from 'axios';
 import { Download, Zap, Music, AlertCircle, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import RingProgress, { RingCounter } from './RingProgress';
-import HistorySection from './HistorySection';
 import SonicSprite from './SonicSprite';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -18,8 +17,8 @@ const SonicConverter = () => {
   const [progress, setProgress] = useState(0);
   const [convertedVideo, setConvertedVideo] = useState(null);
   const [error, setError] = useState('');
-  const [history, setHistory] = useState([]);
   const [speedLines, setSpeedLines] = useState([]);
+  const [convertCount, setConvertCount] = useState(0);
   const audioRef = useRef(null);
 
   // Initialize audio
@@ -32,33 +31,11 @@ const SonicConverter = () => {
   const playRingSound = useCallback(() => {
     if (audioRef.current) {
       audioRef.current.currentTime = 0;
-      audioRef.current.play().catch(() => {});
+      audioRef.current.play().catch(() => { });
     }
   }, []);
 
-  // Fetch history on mount
-  useEffect(() => {
-    fetchHistory();
-  }, []);
 
-  const fetchHistory = async () => {
-    try {
-      const response = await axios.get(`${API}/history`);
-      setHistory(response.data);
-    } catch (err) {
-      console.error('Failed to fetch history:', err);
-    }
-  };
-
-  const clearHistory = async () => {
-    try {
-      await axios.delete(`${API}/history`);
-      setHistory([]);
-      toast.success('History cleared!');
-    } catch (err) {
-      toast.error('Failed to clear history');
-    }
-  };
 
   // Add speed lines effect
   const triggerSpeedLines = useCallback(() => {
@@ -85,7 +62,7 @@ const SonicConverter = () => {
   // Handle conversion
   const handleConvert = async () => {
     setError('');
-    
+
     if (!url.trim()) {
       setError('Please enter a YouTube URL');
       return;
@@ -127,17 +104,8 @@ const SonicConverter = () => {
       // Play ring sound on success
       playRingSound();
 
-      // Add to history
-      await axios.post(`${API}/history`, {
-        video_id: response.data.video_id,
-        title: response.data.title,
-        thumbnail: response.data.thumbnail,
-        duration: response.data.duration,
-        file_size: response.data.file_size,
-      });
-
-      // Refresh history
-      fetchHistory();
+      // Increment convert count
+      setConvertCount(prev => prev + 1);
 
       toast.success("Gotta Go Fast! Conversion complete!", {
         description: response.data.title,
@@ -157,12 +125,12 @@ const SonicConverter = () => {
   // Handle download
   const handleDownload = () => {
     if (!convertedVideo) return;
-    
+
     triggerSpeedLines();
     toast.success('Download started!', {
       description: 'Your MP3 file is being downloaded.',
     });
-    
+
     // Mock download - in real app, this would trigger actual file download
     const link = document.createElement('a');
     link.href = '#';
@@ -217,7 +185,7 @@ const SonicConverter = () => {
 
         {/* Ring Counter */}
         <div className="flex justify-center">
-          <RingCounter count={history.length * 50} />
+          <RingCounter count={convertCount * 50} />
         </div>
 
         {/* Monitor Box - Main Converter */}
@@ -341,11 +309,6 @@ const SonicConverter = () => {
               </button>
             )}
           </div>
-        </div>
-
-        {/* History Section */}
-        <div className="mt-8">
-          <HistorySection history={history} onClear={clearHistory} />
         </div>
 
         {/* Footer */}
