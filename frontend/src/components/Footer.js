@@ -40,7 +40,7 @@ const Footer = () => {
                                 <Twitter size={16} className="text-white/70" />
                             </a>
                             <a
-                                href="https://linkedin.com"
+                                href="https://www.linkedin.com/in/ian-hafiz-syahrul-azlan"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
