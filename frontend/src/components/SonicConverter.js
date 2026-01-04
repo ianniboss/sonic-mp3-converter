@@ -4,6 +4,7 @@ import { Download, Zap, Music, AlertCircle, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import RingProgress, { RingCounter } from './RingProgress';
 import SonicSprite from './SonicSprite';
+import Footer from './Footer';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -312,14 +313,7 @@ const SonicConverter = () => {
         </div>
 
         {/* Footer */}
-        <div className="text-center space-y-2 pt-8">
-          <p className="font-press-start text-white/40 text-[8px]">
-            ZONE 1 - ACT 1
-          </p>
-          <p className="font-chakra text-white/30 text-xs">
-            Sonic MP3 Converter - Made with supersonic speed
-          </p>
-        </div>
+        <Footer />
       </div>
     </div>
   );
