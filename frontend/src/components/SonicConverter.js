@@ -148,7 +148,7 @@ const SonicConverter = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+    <div className="relative min-h-screen flex flex-col">
       {/* Speed Lines Effect */}
       <div className="speed-lines">
         {speedLines.map(line => (
@@ -165,160 +165,160 @@ const SonicConverter = () => {
       </div>
 
       {/* Main Content */}
-      <div className="w-full max-w-2xl space-y-8 z-10">
-        {/* Header */}
-        <div className="text-center space-y-4">
-          <div className="flex items-center justify-center gap-4">
-            <SonicSprite isRunning={isConverting} className="w-20 h-20" />
-            <div>
-              <h1 className="font-press-start text-2xl md:text-4xl text-white drop-shadow-[0_0_10px_rgba(0,102,255,0.8)]">
-                SONIC MP3
-              </h1>
-              <p className="font-press-start text-[#FFD700] text-xs mt-2 drop-shadow-[0_0_5px_#FFD700]">
-                CONVERTER
-              </p>
+      <div className="flex-1 flex flex-col items-center justify-center p-4 md:p-8">
+        <div className="w-full max-w-2xl space-y-8 z-10">
+          {/* Header */}
+          <div className="text-center space-y-4">
+            <div className="flex items-center justify-center gap-4">
+              <SonicSprite isRunning={isConverting} className="w-20 h-20" />
+              <div>
+                <h1 className="font-press-start text-2xl md:text-4xl text-white drop-shadow-[0_0_10px_rgba(0,102,255,0.8)]">
+                  SONIC MP3
+                </h1>
+                <p className="font-press-start text-[#FFD700] text-xs mt-2 drop-shadow-[0_0_5px_#FFD700]">
+                  CONVERTER
+                </p>
+              </div>
             </div>
+            <p className="font-chakra text-white/80 text-sm md:text-base">
+              Convert YouTube videos to MP3 at supersonic speed!
+            </p>
           </div>
-          <p className="font-chakra text-white/80 text-sm md:text-base">
-            Convert YouTube videos to MP3 at supersonic speed!
-          </p>
-        </div>
 
-        {/* Ring Counter */}
-        <div className="flex justify-center">
-          <RingCounter count={convertCount * 50} />
-        </div>
+          {/* Ring Counter */}
+          <div className="flex justify-center">
+            <RingCounter count={convertCount * 50} />
+          </div>
 
-        {/* Monitor Box - Main Converter */}
-        <div className="monitor-box" data-testid="converter-box">
-          <div className="monitor-screen space-y-6">
-            {/* Catchphrase */}
-            <div className="text-center">
-              <span className="font-press-start text-[#00FF00] text-xs animate-pulse">
-                {isConverting ? "GOTTA GO FAST!" : "READY TO ROLL!"}
-              </span>
-            </div>
-
-            {/* URL Input */}
-            <div className="space-y-2">
-              <label className="font-chakra text-white/60 text-sm">
-                YouTube / YouTube Music URL
-              </label>
-              <input
-                type="text"
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://youtube.com/watch?v=..."
-                className="terminal-input rounded-md"
-                disabled={isConverting}
-                data-testid="url-input"
-              />
-            </div>
-
-            {/* Error Message */}
-            {error && (
-              <div className="flex items-center gap-2 text-red-400 bg-red-400/10 p-3 rounded-md" data-testid="error-message">
-                <AlertCircle size={18} />
-                <span className="font-chakra text-sm">{error}</span>
+          {/* Monitor Box - Main Converter */}
+          <div className="monitor-box" data-testid="converter-box">
+            <div className="monitor-screen space-y-6">
+              {/* Catchphrase */}
+              <div className="text-center">
+                <span className="font-press-start text-[#00FF00] text-xs animate-pulse">
+                  {isConverting ? "GOTTA GO FAST!" : "READY TO ROLL!"}
+                </span>
               </div>
-            )}
 
-            {/* Progress Bar */}
-            {isConverting && (
-              <div className="space-y-4" data-testid="progress-section">
-                <div className="flex items-center justify-between">
-                  <span className="font-chakra text-white/60 text-sm">
-                    Collecting rings...
-                  </span>
-                  <span className="font-press-start text-[#FFD700] text-xs">
-                    {Math.round(progress)}%
-                  </span>
+              {/* URL Input */}
+              <div className="space-y-2">
+                <label className="font-chakra text-white/60 text-sm">
+                  YouTube / YouTube Music URL
+                </label>
+                <input
+                  type="text"
+                  value={url}
+                  onChange={(e) => setUrl(e.target.value)}
+                  placeholder="https://youtube.com/watch?v=..."
+                  className="terminal-input rounded-md"
+                  disabled={isConverting}
+                  data-testid="url-input"
+                />
+              </div>
+
+              {/* Error Message */}
+              {error && (
+                <div className="flex items-center gap-2 text-red-400 bg-red-400/10 p-3 rounded-md" data-testid="error-message">
+                  <AlertCircle size={18} />
+                  <span className="font-chakra text-sm">{error}</span>
                 </div>
-                <RingProgress progress={progress} totalRings={10} />
-              </div>
-            )}
+              )}
 
-            {/* Converted Video Info */}
-            {convertedVideo && !isConverting && (
-              <div className="space-y-4 animate-in fade-in" data-testid="converted-video-info">
-                <div className="flex items-start gap-4 bg-black/30 p-4 rounded-lg">
-                  <img
-                    src={convertedVideo.thumbnail}
-                    alt={convertedVideo.title}
-                    className="w-24 h-24 object-cover rounded"
-                    onError={(e) => {
-                      e.target.src = 'https://placehold.co/96x96/0066FF/FFD700?text=MP3';
-                    }}
-                  />
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-chakra font-bold text-white truncate">
-                      {convertedVideo.title}
-                    </h3>
-                    <div className="flex items-center gap-4 mt-2 text-white/60 text-sm font-chakra">
-                      <span className="flex items-center gap-1">
-                        <Music size={14} />
-                        {convertedVideo.duration}
-                      </span>
-                      <span>{convertedVideo.file_size}</span>
-                    </div>
-                    <p className="text-[#00FF00] text-sm mt-2 font-chakra">
-                      Ready to download!
-                    </p>
+              {/* Progress Bar */}
+              {isConverting && (
+                <div className="space-y-4" data-testid="progress-section">
+                  <div className="flex items-center justify-between">
+                    <span className="font-chakra text-white/60 text-sm">
+                      Collecting rings...
+                    </span>
+                    <span className="font-press-start text-[#FFD700] text-xs">
+                      {Math.round(progress)}%
+                    </span>
                   </div>
+                  <RingProgress progress={progress} totalRings={10} />
                 </div>
+              )}
 
-                {/* Download Button */}
+              {/* Converted Video Info */}
+              {convertedVideo && !isConverting && (
+                <div className="space-y-4 animate-in fade-in" data-testid="converted-video-info">
+                  <div className="flex items-start gap-4 bg-black/30 p-4 rounded-lg">
+                    <img
+                      src={convertedVideo.thumbnail}
+                      alt={convertedVideo.title}
+                      className="w-24 h-24 object-cover rounded"
+                      onError={(e) => {
+                        e.target.src = 'https://placehold.co/96x96/0066FF/FFD700?text=MP3';
+                      }}
+                    />
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-chakra font-bold text-white truncate">
+                        {convertedVideo.title}
+                      </h3>
+                      <div className="flex items-center gap-4 mt-2 text-white/60 text-sm font-chakra">
+                        <span className="flex items-center gap-1">
+                          <Music size={14} />
+                          {convertedVideo.duration}
+                        </span>
+                        <span>{convertedVideo.file_size}</span>
+                      </div>
+                      <p className="text-[#00FF00] text-sm mt-2 font-chakra">
+                        Ready to download!
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Download Button */}
+                  <button
+                    onClick={handleDownload}
+                    className="download-button dash-button w-full flex items-center justify-center gap-3"
+                    data-testid="download-btn"
+                  >
+                    <Download size={18} />
+                    Download MP3
+                  </button>
+
+                  {/* New Conversion Button */}
+                  <button
+                    onClick={handleNewConversion}
+                    className="w-full font-chakra text-white/60 hover:text-white transition-colors text-sm underline"
+                    data-testid="new-conversion-btn"
+                  >
+                    Convert another video
+                  </button>
+                </div>
+              )}
+
+              {/* Convert Button */}
+              {!convertedVideo && (
                 <button
-                  onClick={handleDownload}
-                  className="download-button dash-button w-full flex items-center justify-center gap-3"
-                  data-testid="download-btn"
+                  onClick={handleConvert}
+                  disabled={isConverting || !url.trim()}
+                  className="spring-button dash-button w-full flex items-center justify-center gap-3"
+                  data-testid="convert-btn"
                 >
-                  <Download size={18} />
-                  Download MP3
+                  {isConverting ? (
+                    <>
+                      <Loader2 size={18} className="animate-spin" />
+                      Converting...
+                    </>
+                  ) : (
+                    <>
+                      <Zap size={18} />
+                      Convert to MP3
+                    </>
+                  )}
                 </button>
-
-                {/* New Conversion Button */}
-                <button
-                  onClick={handleNewConversion}
-                  className="w-full font-chakra text-white/60 hover:text-white transition-colors text-sm underline"
-                  data-testid="new-conversion-btn"
-                >
-                  Convert another video
-                </button>
-              </div>
-            )}
-
-            {/* Convert Button */}
-            {!convertedVideo && (
-              <button
-                onClick={handleConvert}
-                disabled={isConverting || !url.trim()}
-                className="spring-button dash-button w-full flex items-center justify-center gap-3"
-                data-testid="convert-btn"
-              >
-                {isConverting ? (
-                  <>
-                    <Loader2 size={18} className="animate-spin" />
-                    Converting...
-                  </>
-                ) : (
-                  <>
-                    <Zap size={18} />
-                    Convert to MP3
-                  </>
-                )}
-              </button>
-            )}
+              )}
+            </div>
           </div>
+
+          {/* Footer */}
         </div>
-
-        {/* Footer */}
       </div>
 
-      {/* Footer - Positioned at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 z-20">
-        <Footer />
-      </div>
+      {/* Footer - At bottom of page */}
+      <Footer />
     </div>
   );
 };
