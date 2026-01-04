@@ -37,7 +37,7 @@ const ParallaxBackground = () => {
     <div className="parallax-container" data-testid="parallax-background">
       {/* Sky Layer */}
       <div className="sky-layer" />
-      
+
       {/* Clouds Layer */}
       <div className="clouds-layer">
         {clouds.map((cloud, index) => (
@@ -53,7 +53,7 @@ const ParallaxBackground = () => {
           />
         ))}
       </div>
-      
+
       {/* Hills Layer */}
       <div className="hills-layer">
         {hills.map((hill, index) => (
@@ -68,13 +68,7 @@ const ParallaxBackground = () => {
           />
         ))}
       </div>
-      
-      {/* Ground Top Grass */}
-      <div className="ground-top" />
-      
-      {/* Checkered Ground */}
-      <div className="ground-layer" />
-      
+
       {/* Decorative Rings floating in background */}
       <div className="absolute bottom-[30%] left-[10%] opacity-30">
         <div className="ring" style={{ animationDuration: '2s' }} />
