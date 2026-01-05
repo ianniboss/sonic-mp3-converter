@@ -121,19 +121,51 @@ const SonicConverter = () => {
   };
 
   // Handle download
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!convertedVideo) return;
 
     triggerSpeedLines();
-    toast.success('Download started!', {
-      description: 'Your MP3 file is being downloaded.',
+    toast.info('Download starting...', {
+      description: 'Preparing your MP3 file.',
     });
 
-    // Mock download - in real app, this would trigger actual file download
-    const link = document.createElement('a');
-    link.href = '#';
-    link.download = `${convertedVideo.title}.mp3`;
-    link.click();
+    try {
+      // Fetch the actual MP3 file from the backend
+      const response = await fetch(`${BACKEND_URL}${convertedVideo.download_url}`);
+
+      if (!response.ok) {
+        throw new Error('Download failed');
+      }
+
+      // Create blob from response
+      const blob = await response.blob();
+
+      // Create download link
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+
+      // Sanitize filename
+      const safeTitle = convertedVideo.title.replace(/[^a-z0-9\s\-_]/gi, '').trim();
+      link.download = `${safeTitle}.mp3`;
+
+      // Trigger download
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      // Clean up blob URL
+      window.URL.revokeObjectURL(url);
+
+      toast.success('Download complete!', {
+        description: 'Your MP3 file has been downloaded.',
+      });
+    } catch (err) {
+      console.error('Download error:', err);
+      toast.error('Download failed', {
+        description: 'Could not download the file. Please try converting again.',
+      });
+    }
   };
 
   // Handle new conversion
